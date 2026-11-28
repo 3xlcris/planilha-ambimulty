@@ -224,7 +224,7 @@ async function fetchRate(){
 function getConfig(){
   return{stripeP:gv('cfgStripeP'),stripeF:gv('cfgStripeF'),markup:gv('cfgMarkup'),
     orders:gv('cfgOrders')||1,ads:gv('cfgAds'),extras:gv('cfgExtras'),
-    frete:gv('cfgFrete'),vip:gv('cfgVip'),mktgP:gv('cfgMktg')}
+    frete:gv('cfgFrete'),vip:gv('cfgVip'),mktgP:gv('cfgMktg'),vat:gv('cfgVat')}
 }
 
 function onCfg(){markUnsaved();recalcAll();triggerSave()}
@@ -234,7 +234,7 @@ function addRow(data){
   const p=data||{st:'teste',nome:'',link:'',notas:'',ca:0,fa:0,fe:c.frete,vp:c.vip,pf:0,custom:false};
   products.push(p);
   renderRow(i,p);
-  recalcRow(i);
+  recalcAll();
   markUnsaved();triggerSave();
 }
 
@@ -270,12 +270,12 @@ function renderRow(i,p){
   applySt(i,p.st);
 }
 
-function esc(s){return(s||'').replace(/"/g,'&quot;')}
+function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
 function onF(i,f,v){products[i][f]=v;markUnsaved();triggerSave()}
-function onN(i,f,el){products[i][f]=parseFloat(el.value)||0;recalcRow(i);markUnsaved();triggerSave()}
+function onN(i,f,el){products[i][f]=parseFloat(el.value)||0;recalcAll();markUnsaved();triggerSave()}
 function onSt(i,v){products[i].st=v;applySt(i,v);recalcAll();markUnsaved();triggerSave()}
-function onPf(i,el){const v=parseFloat(el.value);products[i].pf=v||0;products[i].custom=!!el.value;recalcRow(i);markUnsaved();triggerSave()}
+function onPf(i,el){const v=parseFloat(el.value);products[i].pf=v||0;products[i].custom=!!el.value;recalcAll();markUnsaved();triggerSave()}
 
 function applySt(i,st){
   const tr=gc('r'+i);if(!tr)return;
@@ -295,8 +295,9 @@ function recalcRow(i){
   const stripe=pf*(c.stripeP/100)+c.stripeF;
   const mktg=pf*(c.mktgP/100);
   const fix=(c.ads+c.extras)/(c.orders||1);
-  const lucro=pf-ct-stripe-p.fe-p.vp-mktg-fix;
-  const marg=pf>0?(lucro/pf)*100:0;
+  const net=pf/(1+c.vat/100); // receita líquida: IVA (embutido no preço) não é lucro
+  const lucro=net-ct-stripe-p.fe-p.vp-mktg-fix;
+  const marg=net>0?(lucro/net)*100:0;
   const cpa=lucro>0?lucro*0.3:0;
   const be=lucro>0?Math.ceil((c.ads+c.extras)/lucro):0;
 
@@ -370,20 +371,21 @@ function drawChart(){
 
   const maxV=Math.max(...pts.map(p=>Math.abs(p.lucro)),1);
   const pad={t:30,b:50,l:10,r:10};
-  const bw=Math.min(40,((W-pad.l-pad.r)/pts.length)-8);
+  const bw=Math.max(8,Math.min(40,((W-pad.l-pad.r)/pts.length)-8));
   const gap=(W-pad.l-pad.r-(bw*pts.length))/(pts.length+1);
-  const zeroY=pad.t+(H-pad.t-pad.b)*maxV/(maxV*2||1);
-  const baseY=H-pad.b;
-  const scaleH=(H-pad.t-pad.b)/(maxV*2||1);
+  // Linha zero no centro da área útil; escala simétrica em torno dela
+  const zeroY=pad.t+(H-pad.t-pad.b)/2;
+  const half=(H-pad.t-pad.b)/2*0.8; // 20% de folga para os rótulos
+  const scale=half/maxV;
 
-  // Zero line
+  // Linha zero
   ctx.strokeStyle='#2A3040';ctx.lineWidth=1;
-  ctx.beginPath();ctx.moveTo(pad.l,baseY);ctx.lineTo(W-pad.r,baseY);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(pad.l,zeroY);ctx.lineTo(W-pad.r,zeroY);ctx.stroke();
 
   pts.forEach((p,i)=>{
     const x=pad.l+gap+(bw+gap)*i;
-    const h=Math.abs(p.lucro)*((H-pad.t-pad.b)/maxV)*0.45;
-    const y=p.lucro>=0?baseY-h:baseY;
+    const h=Math.abs(p.lucro)*scale;
+    const y=p.lucro>=0?zeroY-h:zeroY;
     const col=p.marg<15?'#FF5252':p.marg<30?'#FFD740':'#00C853';
 
     ctx.fillStyle=col;
@@ -397,12 +399,12 @@ function drawChart(){
 
     // Value on top
     ctx.fillStyle=col;ctx.font='bold 10px Inter';ctx.textAlign='center';
-    ctx.fillText('£'+p.lucro.toFixed(2),x+bw/2,y-6);
+    ctx.fillText('£'+p.lucro.toFixed(2),x+bw/2,p.lucro>=0?y-6:y+h+12);
 
-    // Name below
+    // Nome abaixo da área do gráfico
     ctx.fillStyle='#8892A4';ctx.font='9px Inter';
     const nm=p.name.length>8?p.name.slice(0,7)+'…':p.name;
-    ctx.fillText(nm,x+bw/2,baseY+16);
+    ctx.fillText(nm,x+bw/2,H-pad.b+16);
   });
 }
 
@@ -440,9 +442,10 @@ function exportCSV(){
     ((gv('cfgAds')+gv('cfgExtras'))/(gv('cfgOrders')||1)).toFixed(2),
     (p._ct*gv('cfgMarkup')).toFixed(2),(p._pf||0).toFixed(2),
     (p._lucro||0).toFixed(2),(p._marg||0).toFixed(1)+'%',
-    (p._cpa||0).toFixed(2),p._be||'—'].join(','));
-  const csv=h.join(',')+'\n'+rows.join('\n');
-  const blob=new Blob([csv],{type:'text/csv'});
+    (p._cpa||0).toFixed(2),p._be||'—']);
+  const cell=v=>{const s=String(v??'');return /[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  const csv='﻿'+[h,...rows].map(r=>r.map(cell).join(',')).join('\n'); // BOM: acentos corretos no Excel
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='ambimulty-precificacao.csv';a.click();
   showToast('📥 CSV exportado!');
@@ -451,12 +454,12 @@ function exportCSV(){
 function saveData(){
   const cfg={stripeP:gv('cfgStripeP'),stripeF:gv('cfgStripeF'),markup:gv('cfgMarkup'),
     orders:gv('cfgOrders'),ads:gv('cfgAds'),extras:gv('cfgExtras'),
-    frete:gv('cfgFrete'),vip:gv('cfgVip'),mktgP:gv('cfgMktg')};
+    frete:gv('cfgFrete'),vip:gv('cfgVip'),mktgP:gv('cfgMktg'),vat:gv('cfgVat')};
   const data={version:'4.0',config:cfg,products:products.map(p=>({
     st:p.st,nome:p.nome,link:p.link,notas:p.notas,ca:p.ca,fa:p.fa,fe:p.fe,vp:p.vp,pf:p.pf,custom:p.custom
   })),lastSaved:new Date().toISOString()};
-  localStorage.setItem(KEY,JSON.stringify(data));
-  markSaved();
+  try{localStorage.setItem(KEY,JSON.stringify(data));markSaved()}
+  catch(e){gc('saveBadge').textContent='❌ Não foi possível salvar';gc('saveBadge').style.color='var(--red)'}
 }
 
 function loadData(){
@@ -475,10 +478,12 @@ function loadData(){
         gc('cfgVip').value=d.config.vip??0.90;
         gc('cfgMktg').value=d.config.mktgP??20;
       }
-      if(d.products&&d.products.length){d.products.forEach(p=>addRow(p));return true}
+      // Dados da v4 existem (mesmo que vazios): não reimportar v3 por cima
+      (d.products||[]).forEach(p=>addRow(p));
+      return true;
     }catch(e){}
   }
-  // Try v3 migration
+  // Try v3 migration (só se não houver nenhum dado v4)
   const v3=localStorage.getItem(KEY3);
   if(v3){
     try{
