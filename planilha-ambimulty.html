@@ -4,11 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Planilha Ambimulty v4.0</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#0F1319;--card:#1A1F2B;--card2:#161B26;--brd:#2A3040;--inp:#151A24;--grn:#00C853;--grn-l:#69F0AE;--red:#FF5252;--yel:#FFD740;--blu:#448AFF;--pur:#B388FF;--teal:#26A69A;--txt:#F0F2F5;--mut:#8892A4;--dim:#5A6478}
-body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;padding:20px 30px}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:20px 30px}
 header{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--brd);margin-bottom:20px}
 h1{font-size:2rem;font-weight:800;background:linear-gradient(135deg,#fff 40%,var(--grn));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .ver{font-size:.7rem;color:var(--dim);margin-top:2px}
@@ -91,8 +94,8 @@ tr:hover td{background:rgba(255,255,255,.02)}
 <label>💷 Cotação Dólar → Libra Esterlina (£)</label>
 <div class="rbox">
 <span class="rv" id="rateVal">1 USD = £0.7400</span>
-<button class="btn btn-g btn-s" onclick="fetchRate()">🔄 Atualizar</button>
-<span class="rb on" id="rateBadge">✅ Online</span>
+<button class="btn btn-g btn-s" onclick="fetchRate(true)">🔄 Atualizar</button>
+<span class="rb off" id="rateBadge">⏳ Carregando</span>
 <span class="rd" id="rateDate">—</span>
 </div>
 </div>
@@ -198,27 +201,35 @@ function showToast(msg){const t=gc('toast');t.textContent=msg;t.classList.add('s
 function markUnsaved(){gc('saveBadge').textContent='⏳ Alterações não salvas';gc('saveBadge').style.color='var(--yel)'}
 function markSaved(){gc('saveBadge').textContent='💾 Salvo';gc('saveBadge').style.color='var(--grn)'}
 
-async function fetchRate(){
-  const b=gc('rateBadge'),d=gc('rateDate'),v=gc('rateVal');
-  try{
-    const ctrl=new AbortController();
-    const tid=setTimeout(()=>ctrl.abort(),5000);
-    const r=await fetch('https://api.frankfurter.app/latest?from=USD&to=GBP',{signal:ctrl.signal});
-    clearTimeout(tid);
-    const j=await r.json();
-    rate=j.rates.GBP;
-    v.textContent='1 USD = £'+rate.toFixed(4);
-    b.className='rb on';b.textContent='✅ Online';
-    d.textContent='Atualizado: '+j.date;
-    localStorage.setItem('amb-rate',JSON.stringify({rate,date:j.date,ts:Date.now()}));
-    recalcAll();showToast('✅ Cotação Libra Esterlina atualizada: 1 USD = £'+rate.toFixed(4));
-  }catch(e){
-    const saved=JSON.parse(localStorage.getItem('amb-rate')||'null');
-    if(saved){rate=saved.rate;v.textContent='1 USD = £'+rate.toFixed(4);d.textContent='Offline desde: '+saved.date}
-    else{v.textContent='1 USD = £'+rate.toFixed(4);d.textContent='Cotação padrão'}
-    b.className='rb off';b.textContent='⚠️ Offline';
-    recalcAll();
+const RATE_TTL=6*3600*1000; // reaproveita cotação por 6h
+const RATE_URLS=['https://api.frankfurter.dev/v1/latest?from=USD&to=GBP','https://api.frankfurter.app/latest?from=USD&to=GBP'];
+function readRateCache(){try{return JSON.parse(localStorage.getItem('amb-rate')||'null')}catch(e){return null}}
+function showRate(label,cls,badge){gc('rateVal').textContent='1 USD = £'+rate.toFixed(4);gc('rateDate').textContent=label;const b=gc('rateBadge');b.className='rb '+cls;b.textContent=badge}
+
+async function fetchJSON(url,ms){
+  const ctrl=new AbortController(),tid=setTimeout(()=>ctrl.abort(),ms);
+  try{const r=await fetch(url,{signal:ctrl.signal});if(!r.ok)throw new Error(r.status);return await r.json()}
+  finally{clearTimeout(tid)}
+}
+
+async function fetchRate(manual){
+  gc('rateBadge').className='rb off';gc('rateBadge').textContent='⏳ Atualizando';
+  for(const url of RATE_URLS){
+    try{
+      const j=await fetchJSON(url,4000);
+      if(!j||!j.rates||!j.rates.GBP)throw new Error('resposta inválida');
+      const changed=Math.abs(j.rates.GBP-rate)>1e-9;
+      rate=j.rates.GBP;
+      try{localStorage.setItem('amb-rate',JSON.stringify({rate,date:j.date,ts:Date.now()}))}catch(e){}
+      showRate('Atualizado: '+j.date,'on','✅ Online');
+      if(changed)recalcAll();
+      if(manual)showToast('✅ Cotação Libra Esterlina atualizada: 1 USD = £'+rate.toFixed(4));
+      return;
+    }catch(e){}
   }
+  const saved=readRateCache();
+  showRate(saved?'Offline desde: '+saved.date:'Cotação padrão','off','⚠️ Offline');
+  if(manual)showToast('⚠️ Não foi possível atualizar a cotação');
 }
 
 function getConfig(){
@@ -229,16 +240,20 @@ function getConfig(){
 
 function onCfg(){markUnsaved();recalcAll();triggerSave()}
 
-function addRow(data){
-  const c=getConfig(),i=products.length;
-  const p=data||{st:'teste',nome:'',link:'',notas:'',ca:0,fa:0,fe:c.frete,vp:c.vip,pf:0,custom:false};
-  products.push(p);
-  renderRow(i,p);
-  recalcRow(i);
-  markUnsaved();triggerSave();
+function newProduct(){const c=getConfig();return{st:'teste',nome:'',link:'',notas:'',ca:0,fa:0,fe:c.frete,vp:c.vip,pf:0,custom:false}}
+
+// Insere várias linhas de uma vez: um único append no DOM e um único recálculo.
+function addProducts(list,save){
+  const frag=document.createDocumentFragment(),start=products.length;
+  list.forEach(p=>{products.push(p);frag.appendChild(renderRow(products.length-1,p))});
+  gc('tbody').appendChild(frag);
+  for(let i=start;i<products.length;i++){applySt(i,products[i].st);recalcRow(i)}
+  updateSummary();scheduleChart();
+  if(save!==false){markUnsaved();triggerSave()}
 }
 
-function addRows(n){for(let i=0;i<n;i++)addRow()}
+function addRow(data){addProducts([data||newProduct()])}
+function addRows(n){addProducts(Array.from({length:n},newProduct))}
 
 function renderRow(i,p){
   const tr=document.createElement('tr');
@@ -266,16 +281,22 @@ function renderRow(i,p){
 <td><input class="cv mc" id="mg${i}" readonly></td>
 <td><input class="cv" id="cp${i}" readonly style="color:var(--pur)"></td>
 <td><input class="cv" id="be${i}" readonly style="color:var(--dim);font-size:.7rem"></td>`;
-  gc('tbody').appendChild(tr);
-  applySt(i,p.st);
+  return tr;
+}
+
+function rebuildTable(){
+  const frag=document.createDocumentFragment();
+  products.forEach((p,j)=>frag.appendChild(renderRow(j,p)));
+  const tb=gc('tbody');tb.innerHTML='';tb.appendChild(frag);
+  products.forEach((p,j)=>applySt(j,p.st));
 }
 
 function esc(s){return(s||'').replace(/"/g,'&quot;')}
 
 function onF(i,f,v){products[i][f]=v;markUnsaved();triggerSave()}
-function onN(i,f,el){products[i][f]=parseFloat(el.value)||0;recalcRow(i);markUnsaved();triggerSave()}
+function onN(i,f,el){products[i][f]=parseFloat(el.value)||0;recalcRow(i);updateSummary();scheduleChart();markUnsaved();triggerSave()}
 function onSt(i,v){products[i].st=v;applySt(i,v);recalcAll();markUnsaved();triggerSave()}
-function onPf(i,el){const v=parseFloat(el.value);products[i].pf=v||0;products[i].custom=!!el.value;recalcRow(i);markUnsaved();triggerSave()}
+function onPf(i,el){const v=parseFloat(el.value);products[i].pf=v||0;products[i].custom=!!el.value;recalcRow(i);updateSummary();scheduleChart();markUnsaved();triggerSave()}
 
 function applySt(i,st){
   const tr=gc('r'+i);if(!tr)return;
@@ -325,7 +346,10 @@ function recalcRow(i){
   p._ct=ct;p._pf=pf;p._lucro=lucro;p._marg=marg;p._cpa=cpa;p._be=be;
 }
 
-function recalcAll(){products.forEach((_,i)=>recalcRow(i));updateSummary();drawChart()}
+function recalcAll(){products.forEach((_,i)=>recalcRow(i));updateSummary();scheduleChart()}
+
+let chartRaf=0;
+function scheduleChart(){if(chartRaf)return;chartRaf=requestAnimationFrame(()=>{chartRaf=0;drawChart()})}
 
 function updateSummary(){
   const active=products.filter(p=>p.st==='ativo'||p.st==='teste');
@@ -360,7 +384,7 @@ function drawChart(){
   const rect=canvas.parentElement.getBoundingClientRect();
   canvas.width=rect.width*dpr;canvas.height=250*dpr;
   canvas.style.width=rect.width+'px';canvas.style.height='250px';
-  ctx.scale(dpr,dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
   const W=rect.width,H=250;
   ctx.clearRect(0,0,W,H);
 
@@ -419,8 +443,7 @@ function filterSt(s){
 function delRow(i){
   if(!confirm('Excluir produto #'+(i+1)+'?'))return;
   products.splice(i,1);
-  gc('tbody').innerHTML='';
-  products.forEach((p,j)=>renderRow(j,p));
+  rebuildTable();
   recalcAll();markUnsaved();triggerSave();
   showToast('🗑️ Produto removido');
 }
@@ -475,7 +498,7 @@ function loadData(){
         gc('cfgVip').value=d.config.vip??0.90;
         gc('cfgMktg').value=d.config.mktgP??20;
       }
-      if(d.products&&d.products.length){d.products.forEach(p=>addRow(p));return true}
+      if(d.products&&d.products.length){addProducts(d.products,false);return true}
     }catch(e){}
   }
   // Try v3 migration
@@ -485,13 +508,11 @@ function loadData(){
       const d=JSON.parse(v3);
       if(d.products||d.rows||Array.isArray(d)){
         const arr=d.products||d.rows||d;
-        arr.forEach(p=>{
-          addRow({st:p.status||p.st||'ativo',nome:p.nome||p.product||'',
+        addProducts(arr.map(p=>({st:p.status||p.st||'ativo',nome:p.nome||p.product||'',
             link:p.link||p.link_fornecedor||'',notas:'',
             ca:p.custo_ali||p.ca||0,fa:p.frete_ali||p.fa||0,
             fe:p.frete_embutido||p.fe||3.50,vp:p.vip_pass||p.vp||0.90,
-            pf:p.preco_final||p.pf||0,custom:!!(p.preco_final||p.pf)});
-        });
+            pf:p.preco_final||p.pf||0,custom:!!(p.preco_final||p.pf)})));
         showToast('📦 Dados da v3.0 importados com sucesso!');return true;
       }
     }catch(e){}
@@ -499,14 +520,17 @@ function loadData(){
   return false;
 }
 
-window.addEventListener('resize',debounce(drawChart,200));
+window.addEventListener('resize',debounce(scheduleChart,200));
 
 function init(){
+  // Usa a cotação salva imediatamente; a página não espera a rede.
+  const saved=readRateCache();
+  if(saved&&saved.rate>0){rate=saved.rate;showRate('Cache: '+saved.date,'on','💾 Cache')}
   const loaded=loadData();
-  if(!loaded){for(let i=0;i<5;i++)addRow()}
-  fetchRate();
-  recalcAll();
+  if(!loaded)addProducts(Array.from({length:5},newProduct),false);
   markSaved();
+  // Busca nova cotação só se o cache estiver velho, e depois da primeira pintura.
+  if(!saved||!(Date.now()-saved.ts<RATE_TTL))setTimeout(()=>fetchRate(false),0);
 }
 init();
 </script>
