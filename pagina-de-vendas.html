@@ -168,7 +168,7 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:var(--s4
           <li><svg viewBox="0 0 20 20" fill="none" stroke="#1B7A45" stroke-width="2"><path d="m4 10 4 4 8-8"/></svg><span><b>Base para o celular</b> ao lado da luz, sempre à mão.</span></li>
         </ul>
 
-        <a class="btn btn-bar rv" style="--d:300ms" href="#">Comprar LumiFold agora →</a>
+        <a class="btn btn-bar rv" style="--d:300ms" href="https://ambimulty.com/products/lumifold" target="_blank" rel="noopener">Comprar LumiFold agora →</a>
       </div>
     </div>
   </section>
@@ -198,7 +198,7 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:var(--s4
   /* ===== CONFIGURAÇÃO ===== */
   const CONFIG = {
     // Para onde vão os botões de compra. Troque pelo link do seu checkout ou da loja.
-    checkoutUrl: '#',
+    checkoutUrl: '#',   // padrão para produtos sem "url" próprio
     // Chaves usadas pela planilha Ambimulty (mesmo navegador/origem)
     productsKey: 'planilha-ambimulty-v4',
     rateKey: 'amb-rate',
@@ -284,9 +284,10 @@ footer{background:var(--white);border-top:1px solid var(--line);padding:var(--s4
 
     const btn = document.createElement('a');
     btn.className = 'btn btn-bar';
-    btn.href = CONFIG.checkoutUrl;
+    const url = p.url || CONFIG.checkoutUrl;
+    btn.href = url;
     btn.textContent = 'Quero o ' + p.name + ' →';
-    if(CONFIG.checkoutUrl !== '#'){ btn.target = '_blank'; btn.rel = 'noopener' }
+    if(url !== '#'){ btn.target = '_blank'; btn.rel = 'noopener' }
 
     card.append(h, hook, list, price, btn);
     return card;
