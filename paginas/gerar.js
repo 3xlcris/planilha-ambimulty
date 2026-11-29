@@ -25,9 +25,19 @@ const PRODUCTS = [
   {
     slug: 'lockfresh', name: 'Lockfresh', url: 'https://ambimulty.com/products/lock-fresh',
     price: 39.99, was: null,
-    marquee: 'Food stays fresh for longer',
-    headline: ['Your food is worth'], pill: 'more than the bin.',
-    lead: 'Lockfresh pulls the air out and seals the bag shut, so food stays fresher in the fridge, the freezer or the cupboard.',
+    marquee: 'Stop binning your money',
+    headline: ['Stop binning'], pill: 'your money.',
+    lead: 'Every bag you leave open is money going in the bin. Lockfresh pulls the air out and seals it shut in seconds, so your food stays fresher for longer. In the fridge, the freezer or the cupboard.',
+    closeHead: 'Every day you wait, another bag hits the bin.',
+    closeText: 'Lock it in today. Free delivery across Great Britain.',
+    psych: {
+      title: ['Watch your money', 'go in the bin.'],
+      caption: 'Same food. Same fridge. Only one of these is costing you money.',
+      rows: [
+        { label: 'Open bag', colors: ['#E4E07A', '#D9B65A', '#C48A4A', '#8C5A3C', '#5C3A2A', '#33241A', '#1C140E'] },
+        { label: 'With Lockfresh', colors: ['#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A'] }
+      ]
+    },
     feats: [['5 modes', 'Dry, Wet, Vacuum, Seal or Rice'], ['LED', 'Tells you when it is finished']],
     steps: [
       ['Slide the bag in.', 'Put the open end into the sealer.'],
@@ -182,6 +192,41 @@ const SCRIPT = `
 })();
 `;
 
+const PSYCH_CSS = `
+.psych{padding:80px 20px;border-top:1px solid rgba(244,243,238,.15)}
+.kicker{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:18px}
+.psych-in{max-width:1180px;margin:0 auto}
+.psych h2{font-size:clamp(2.2rem,7vw,4.4rem);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.95;margin-bottom:40px}
+.psych .row{display:grid;gap:10px;margin-bottom:28px}
+.psych .rl{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;opacity:.8}
+.psych .cells{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.psych .cell{position:relative;height:64px;border-radius:12px;background:var(--lime);transition:background .7s ease;transition-delay:calc(var(--i) * .16s)}
+.psych .cell b{position:absolute;left:8px;bottom:6px;font-size:.66rem;font-weight:800;color:var(--ink);opacity:.75}
+.psych.in .row.open .cell{background:var(--c)}
+.psych.in .row.open .cell b{color:var(--cream)}
+.psych .cap{margin-top:8px;font-size:1rem;opacity:.85;max-width:560px}
+@media (max-width:640px){.psych .cell{height:52px}.psych .cell b{font-size:.6rem}}
+`;
+
+function psychHtml(ps) {
+  const rows = ps.rows.map((r, ri) => {
+    const cls = ri === 0 ? 'open' : 'seal';
+    const cells = r.colors.map((c, k) =>
+      `<i class="cell" style="--c:${c};--i:${k}"><b>D${k + 1}</b></i>`
+    ).join('');
+    return `<div class="row ${cls}"><span class="rl">${esc(r.label)}</span><div class="cells">${cells}</div></div>`;
+  }).join('');
+  return `
+  <section class="psych rv">
+    <div class="psych-in">
+      <span class="kicker">The truth</span>
+      <h2>${ps.title.map(esc).join('<br>')}</h2>
+      ${rows}
+      <p class="cap">${esc(ps.caption)}</p>
+    </div>
+  </section>`;
+}
+
 function page(p) {
   const group = `<span>${esc(p.marquee)}</span><span class="dot">●</span><span>Free delivery across Great Britain</span><span class="dot">●</span>`;
   const features = p.feats.map(([big, label]) => `<div><strong>${esc(big)}</strong><span>${esc(label)}</span></div>`).join('');
@@ -200,7 +245,7 @@ function page(p) {
 <title>${esc(p.name)} · Ambimulty</title>
 <meta name="description" content="${esc(p.name)}. ${esc(p.lead)}">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<style>${CSS}</style>
+<style>${CSS}${PSYCH_CSS}</style>
 </head>
 <body>
 
@@ -222,6 +267,8 @@ function page(p) {
 
   <section class="feat">${features}</section>
 
+  ${p.psych ? psychHtml(p.psych) : ''}
+
   <section class="steps">
     <div class="steps-in">
       <h2 class="rv">Four steps. <em>Done.</em></h2>
@@ -230,8 +277,8 @@ function page(p) {
   </section>
 
   <section class="close rv">
-    <h2>Don't miss it.</h2>
-    <p>Free delivery across Great Britain. Tap the bag and get ${esc(p.name)} today.</p>
+    <h2>${esc(p.closeHead || "Don't miss it.")}</h2>
+    <p>${esc(p.closeText || 'Free delivery across Great Britain. Tap the bag and get ' + p.name + ' today.')}</p>
     <a class="btn" href="${href}"${target}>Get ${esc(p.name)} ${ARROW}</a>
   </section>
 </main>
