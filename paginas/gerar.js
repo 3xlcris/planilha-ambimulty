@@ -254,11 +254,15 @@ function page(p) {
 `;
 }
 
-const OUT_DIR = process.argv[2] ? path.resolve(process.argv[2]) : __dirname;
-fs.mkdirSync(OUT_DIR, { recursive: true });
+module.exports = { PRODUCTS, page, esc, ARROW, BAG, STEP_ICONS, CSS };
 
-for (const p of PRODUCTS) {
-  const file = path.join(OUT_DIR, `${p.slug}.html`);
-  fs.writeFileSync(file, page(p));
-  console.log('gerado:', file);
+if (require.main === module) {
+  const OUT_DIR = process.argv[2] ? path.resolve(process.argv[2]) : __dirname;
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+
+  for (const p of PRODUCTS) {
+    const file = path.join(OUT_DIR, `${p.slug}.html`);
+    fs.writeFileSync(file, page(p));
+    console.log('gerado:', file);
+  }
 }
