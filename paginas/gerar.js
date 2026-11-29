@@ -75,8 +75,8 @@ const PRODUCTS = [
     ]
   },
   {
-    slug: 'mistwell', name: 'Mistwell', url: '#',
-    price: null, was: null,
+    slug: 'mistwell', name: 'Mistwell', url: 'https://ambimulty.com/products/mistwell',
+    price: 5.21, was: null,
     marquee: 'Spray or pour',
     headline: ['Oil that goes on,', 'not all over.'], pill: 'Spray or pour.',
     lead: 'Mistwell is a 2-in-1 oil bottle: a fine mist for salads and pans, or a steady pour when you need it. Less waste, more control.',
@@ -89,17 +89,17 @@ const PRODUCTS = [
     ]
   },
   {
-    slug: 'pageglow', name: 'PageGlow', url: '#',
-    price: null, was: null,
+    slug: 'pageglow', name: 'PageGlow', url: 'https://ambimulty.com/products/pageglow',
+    price: 12.99, was: null,
     marquee: 'Light right where you read',
     headline: ['One more chapter.', 'Nobody else wakes up.'], pill: 'Clip it. Light it.',
     lead: 'PageGlow clips onto your book and throws a warm, focused light exactly where you read. Rechargeable, so there are no batteries to buy.',
-    feats: [['Rechargeable', 'No batteries to buy'], ['Clip-on', 'Any book, any bed']],
+    feats: [['3 modes', 'Long-press to adjust brightness'], ['Type-C', 'Light turns off when fully charged']],
     steps: [ // rascunho: conferir
-      ['Clip it on.', 'Attach it to the top of the page.'],
-      ['Pick your angle.', 'Point the light where you read.'],
-      ['Tap to switch on.', 'Choose your brightness.'],
-      ['Recharge.', 'Charge it and read for longer.']
+      ['Clip it on.', 'Clamp it to the page or the cover.'],
+      ['Pick your colour.', 'Three colour modes, from warm to cool.'],
+      ['Adjust the brightness.', 'Long-press to change the level.'],
+      ['Charge it.', 'Type-C. The light is red while charging and turns off when full.']
     ]
   }
 ];
