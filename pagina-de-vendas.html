@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Ofertas Ambimulty</title>
-<meta name="description" content="Produtos selecionados com preço direto. Garanta o seu agora.">
+<meta name="description" content="Popshot, Mistwell, PageGlow e LumiFold. Garanta o seu agora.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -44,15 +44,13 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-se
 .hero{padding:var(--s6) 0 var(--s5);text-align:center}
 .eyebrow{display:inline-flex;align-items:center;gap:var(--s1);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--grn-l);
   border:1px solid color-mix(in srgb,var(--grn) 35%,transparent);padding:6px 14px;border-radius:999px;margin-bottom:var(--s3)}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 0 rgba(0,200,83,.6);animation:pulse 1.8s infinite}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--grn);animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,200,83,.6)}70%{box-shadow:0 0 0 10px rgba(0,200,83,0)}100%{box-shadow:0 0 0 0 rgba(0,200,83,0)}}
 h1{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:900;line-height:1.02;letter-spacing:-1.5px;margin-bottom:var(--s3)}
 h1 .hl{background:linear-gradient(120deg,var(--grn),var(--grn-l),#fff,var(--grn));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 4s linear infinite}
 @keyframes sheen{to{background-position:-250% 0}}
 .lead{font-size:clamp(1rem,2.2vw,1.2rem);color:var(--mut);max-width:620px;margin:0 auto var(--s4)}
 .hero-cta{display:flex;flex-direction:column;align-items:center;gap:var(--s2)}
-.count{font-size:.85rem;color:var(--dim)}
-.count strong{color:var(--txt)}
 
 /* ---------- botões ---------- */
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);
@@ -65,9 +63,6 @@ h1 .hl{background:linear-gradient(120deg,var(--grn),var(--grn-l),#fff,var(--grn)
 .btn:hover::after{left:125%}
 .btn:active{transform:translateY(0) scale(.99)}
 .btn:focus-visible{outline:2px solid var(--grn-l);outline-offset:3px}
-.btn-line{background:transparent;color:var(--txt);border:1px solid var(--brd)}
-.btn-line::after{display:none}
-.btn-line:hover{box-shadow:none;border-color:var(--grn);color:var(--grn-l)}
 
 /* ---------- seção de produtos ---------- */
 .sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1);margin-bottom:var(--s5)}
@@ -86,21 +81,17 @@ h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;letter-spacing:-1px;line-h
 .card:hover::before{opacity:1}
 .card-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s2)}
 .num{font-size:.8rem;font-weight:800;color:var(--dim);font-variant-numeric:tabular-nums}
-.badge{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;padding:5px 10px;border-radius:999px}
-.badge.ativo{background:rgba(0,200,83,.14);color:var(--grn)}
-.badge.teste{background:rgba(255,215,64,.14);color:var(--yel)}
-.name{font-size:1.35rem;font-weight:800;line-height:1.2;letter-spacing:-.3px;word-break:break-word}
-.pitch{font-size:.92rem;color:var(--mut)}
+.badge{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;padding:5px 10px;border-radius:999px;background:rgba(0,200,83,.14);color:var(--grn)}
+.name{font-size:1.5rem;font-weight:900;line-height:1.1;letter-spacing:-.5px}
+.hook{font-size:1.05rem;font-weight:700;color:var(--txt);line-height:1.3}
+.bullets{list-style:none;display:flex;flex-direction:column;gap:var(--s1)}
+.bullets li{position:relative;padding-left:24px;font-size:.92rem;color:var(--mut)}
+.bullets li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:3px;background:var(--grn);box-shadow:0 0 10px rgba(0,200,83,.5)}
 .price-box{display:flex;flex-direction:column;gap:var(--s1);padding:var(--s3);border-radius:12px;background:rgba(0,200,83,.06);border:1px solid color-mix(in srgb,var(--grn) 18%,transparent)}
 .price-lbl{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--mut)}
 .price{font-size:2.5rem;font-weight:900;color:var(--grn-l);letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1}
-.price small{font-size:.8rem;font-weight:600;color:var(--mut);letter-spacing:0;margin-left:6px}
-.card .btn{width:100%;margin-top:auto}
-.card .btn{padding:16px 20px;font-size:.95rem}
-
-/* ---------- estado vazio ---------- */
-.empty{grid-column:1/-1;text-align:center;padding:var(--s5) var(--s3);border:1px dashed var(--brd);border-radius:var(--r);color:var(--mut)}
-.empty strong{color:var(--txt);display:block;font-size:1.1rem;margin-bottom:var(--s1)}
+.price.tbd{font-size:1.3rem;color:var(--mut);letter-spacing:0}
+.card .btn{width:100%;margin-top:auto;padding:16px 20px;font-size:.95rem}
 
 /* ---------- faixa de chamada final ---------- */
 .final{margin:var(--s6) 0 var(--s5);padding:var(--s5) var(--s4);border-radius:24px;text-align:center;position:relative;overflow:hidden;
@@ -147,17 +138,16 @@ footer{padding:var(--s4) 0 var(--s5);text-align:center;font-size:.75rem;color:va
   <section class="hero wrap">
     <span class="eyebrow rv"><i></i> Ofertas no ar agora</span>
     <h1 class="rv" style="--d:80ms">Pare de adiar.<br><span class="hl">Garanta o seu hoje.</span></h1>
-    <p class="lead rv" style="--d:160ms">Cada produto abaixo tem preço definido e pronto para comprar. Quem decide primeiro, leva primeiro. Escolha o seu e feche agora.</p>
+    <p class="lead rv" style="--d:160ms">Quatro produtos que resolvem problemas de verdade na sua casa, na cozinha e na mesa. Escolha o seu e feche agora.</p>
     <div class="hero-cta rv" style="--d:240ms">
       <a class="btn" href="#produtos">Quero ver os produtos →</a>
-      <div class="count" id="count">Carregando ofertas…</div>
     </div>
   </section>
 
   <section class="wrap" id="produtos" style="scroll-margin-top:90px">
     <div class="sec-head rv">
       <span class="sec-kicker">Catálogo</span>
-      <h2>Escolha o seu. O preço já está fechado.</h2>
+      <h2>Escolha o seu. Não deixe para depois.</h2>
     </div>
     <div class="grid" id="grid"></div>
   </section>
@@ -165,7 +155,7 @@ footer{padding:var(--s4) 0 var(--s5);text-align:center;font-size:.75rem;color:va
   <section class="wrap">
     <div class="final rv">
       <h2>Não deixe a oportunidade passar.</h2>
-      <p>Enquanto você pensa, outra pessoa já está comprando. Escolha o produto, clique e garanta o seu agora.</p>
+      <p>Quem decide primeiro, aproveita primeiro. Escolha o produto, clique e garanta o seu agora.</p>
       <a class="btn" href="#produtos">Ver ofertas agora →</a>
     </div>
   </section>
@@ -177,16 +167,54 @@ footer{padding:var(--s4) 0 var(--s5);text-align:center;font-size:.75rem;color:va
 (function(){
   /* ===== CONFIGURAÇÃO ===== */
   const CONFIG = {
-    // Para onde vai o botão "Comprar". Troque pelo link do seu checkout / WhatsApp.
+    // Para onde vai o botão de compra. Troque pelo link do seu checkout / WhatsApp.
     checkoutUrl: '#',
-    // Mesmas chaves usadas pela planilha Ambimulty (mesmo navegador/origem)
+    // Chaves usadas pela planilha Ambimulty (mesmo navegador/origem)
     productsKey: 'planilha-ambimulty-v4',
     rateKey: 'amb-rate',
     defaultRate: 0.74,
-    defaultMarkup: 3.0,
-    // Status da planilha que aparecem na vitrine (morto e pausado ficam de fora)
-    visibleStatus: ['ativo','teste']
+    defaultMarkup: 3.0
   };
+
+  /* Produtos da vitrine. O preço é buscado na planilha pelo nome (sem diferenciar maiúsculas). */
+  const PRODUCTS = [
+    {
+      name: 'Popshot',
+      hook: 'Chega de brigar com a tampinha.',
+      bullets: [
+        'Abre garrafas com um gesto só',
+        'Sem força, sem abridor de gaveta',
+        'Prático para festa, bar e cozinha'
+      ]
+    },
+    {
+      name: 'Mistwell',
+      hook: 'Pare de desperdiçar azeite. Agora.',
+      bullets: [
+        'Borrifa ou despeja: você escolhe',
+        'Dosagem certa em cada uso',
+        'Dois frascos, duas funções na sua bancada'
+      ]
+    },
+    {
+      name: 'PageGlow',
+      hook: 'Leia até tarde sem incomodar ninguém.',
+      bullets: [
+        'Luz direcionada para a página',
+        'Recarregável: sem pilha para trocar',
+        'Prende em qualquer lugar e leva para a cama'
+      ]
+    },
+    {
+      name: 'LumiFold',
+      hook: 'Luz de mesa, dobrável e com carregador.',
+      bullets: [
+        'Dobra e cabe na mochila',
+        'Braço ajustável para a luz certa',
+        'Base para carregar o celular sem fio'
+      ]
+    }
+  ];
 
   document.documentElement.classList.add('js');
 
@@ -196,29 +224,25 @@ footer{padding:var(--s4) 0 var(--s5);text-align:center;font-size:.75rem;color:va
     try{ return JSON.parse(localStorage.getItem(key) || 'null') }catch(e){ return null }
   }
 
-  /* Monta a lista de produtos a partir dos dados salvos pela planilha.
-     Não expõe custo, fornecedor, link nem notas internas. */
-  function getProducts(){
+  /* Procura o preço do produto na planilha. Retorna null se não achar. */
+  function priceFromPlanilha(name){
     const data = readJSON(CONFIG.productsKey);
-    if(!data || !Array.isArray(data.products)) return [];
+    if(!data || !Array.isArray(data.products)) return null;
     const rate = (readJSON(CONFIG.rateKey) || {}).rate || CONFIG.defaultRate;
     const markup = (data.config && data.config.markup) || CONFIG.defaultMarkup;
-
-    return data.products
-      .filter(p => p && typeof p.nome === 'string' && p.nome.trim() && CONFIG.visibleStatus.includes(p.st))
-      .map(p => {
-        const suggested = ((Number(p.ca) || 0) + (Number(p.fa) || 0)) * rate * markup;
-        const custom = p.custom && Number(p.pf) > 0 ? Number(p.pf) : 0;
-        const price = custom || suggested;
-        return { name: p.nome.trim(), status: p.st, price };
-      })
-      .filter(p => p.price > 0);
+    const key = name.trim().toLowerCase();
+    const p = data.products.find(x => x && typeof x.nome === 'string' && x.nome.trim().toLowerCase() === key);
+    if(!p) return null;
+    const custom = p.custom && Number(p.pf) > 0 ? Number(p.pf) : 0;
+    const suggested = ((Number(p.ca) || 0) + (Number(p.fa) || 0)) * rate * markup;
+    const price = custom || suggested;
+    return price > 0 ? price : null;
   }
 
   function makeCard(p, i){
     const card = document.createElement('article');
     card.className = 'card rv';
-    card.style.setProperty('--d', (i % 6) * 90 + 'ms');
+    card.style.setProperty('--d', (i % 4) * 90 + 'ms');
 
     const top = document.createElement('div');
     top.className = 'card-top';
@@ -226,17 +250,21 @@ footer{padding:var(--s4) 0 var(--s5);text-align:center;font-size:.75rem;color:va
     num.className = 'num';
     num.textContent = 'Nº ' + String(i + 1).padStart(2, '0');
     const badge = document.createElement('span');
-    badge.className = 'badge ' + p.status;
-    badge.textContent = p.status === 'ativo' ? 'Disponível' : 'Novidade';
+    badge.className = 'badge';
+    badge.textContent = 'Disponível';
     top.append(num, badge);
 
     const name = document.createElement('h3');
     name.className = 'name';
     name.textContent = p.name;
 
-    const pitch = document.createElement('p');
-    pitch.className = 'pitch';
-    pitch.textContent = 'Preço fechado, sem surpresa no checkout. Não espere o próximo lote.';
+    const hook = document.createElement('p');
+    hook.className = 'hook';
+    hook.textContent = p.hook;
+
+    const list = document.createElement('ul');
+    list.className = 'bullets';
+    p.bullets.forEach(b => { const li = document.createElement('li'); li.textContent = b; list.append(li) });
 
     const box = document.createElement('div');
     box.className = 'price-box';
@@ -244,14 +272,20 @@ footer{padding:var(--s4) 0 var(--s5);text-align:center;font-size:.75rem;color:va
     lbl.className = 'price-lbl';
     lbl.textContent = 'Por apenas';
     const price = document.createElement('span');
-    price.className = 'price';
-    price.textContent = fmt(p.price);
+    const value = priceFromPlanilha(p.name);
+    if(value !== null){
+      price.className = 'price';
+      price.textContent = fmt(value);
+    }else{
+      price.className = 'price tbd';
+      price.textContent = 'Preço a definir';
+    }
     box.append(lbl, price);
 
     const btn = document.createElement('a');
     btn.className = 'btn';
     btn.href = CONFIG.checkoutUrl;
-    btn.textContent = 'Quero este agora →';
+    btn.textContent = 'Quero o ' + p.name + ' agora →';
     if(CONFIG.checkoutUrl !== '#'){ btn.target = '_blank'; btn.rel = 'noopener' }
 
     card.addEventListener('pointermove', e => {
@@ -260,35 +294,18 @@ footer{padding:var(--s4) 0 var(--s5);text-align:center;font-size:.75rem;color:va
       card.style.setProperty('--my', (e.clientY - r.top) + 'px');
     });
 
-    card.append(top, name, pitch, box, btn);
+    card.append(top, name, hook, list, box, btn);
     return card;
   }
 
   function render(){
     const grid = document.getElementById('grid');
-    const count = document.getElementById('count');
-    const products = getProducts();
     grid.textContent = '';
-
-    if(!products.length){
-      const empty = document.createElement('div');
-      empty.className = 'empty';
-      const t = document.createElement('strong');
-      t.textContent = 'Nenhum produto disponível para exibir';
-      const s = document.createElement('span');
-      s.textContent = 'Abra esta página no mesmo navegador em que a planilha Ambimulty foi preenchida.';
-      empty.append(t, s);
-      grid.append(empty);
-      count.textContent = 'Nenhuma oferta no momento';
-      return;
-    }
-
-    products.forEach((p, i) => grid.append(makeCard(p, i)));
-    count.innerHTML = '<strong>' + products.length + '</strong> ' + (products.length === 1 ? 'oferta disponível' : 'ofertas disponíveis');
+    PRODUCTS.forEach((p, i) => grid.append(makeCard(p, i)));
     observe();
   }
 
-  /* Revelar ao rolar (leve, uma vez por elemento) */
+  /* Revelar ao rolar (uma vez por elemento) */
   let io = null;
   function observe(){
     const els = document.querySelectorAll('.rv:not(.in)');
@@ -304,7 +321,6 @@ footer{padding:var(--s4) 0 var(--s5);text-align:center;font-size:.75rem;color:va
   }
 
   render();
-  observe();
 })();
 </script>
 </body>
