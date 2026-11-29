@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PageGlow · Ambimulty</title>
+<meta name="description" content="PageGlow. PageGlow clips onto your book and throws a warm, focused light exactly where you read. Rechargeable, so there are no batteries to buy.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E0F0C;--cream:#F4F3EE;--dark:#0B3B26;--dark2:#0E4D2C;--lime:#CFF36A;--mut:#5B5F57}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--cream);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:96px;line-height:1.5}
+.marq{background:var(--lime);color:var(--ink);overflow:hidden;height:44px;display:flex;align-items:center}
+.marq-track{display:inline-flex;white-space:nowrap;animation:marq 24s linear infinite;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.marq-track span{padding:0 22px}
+.marq-track .dot{padding:0 4px}
+@keyframes marq{to{transform:translateX(-50%)}}
+.top{max-width:1180px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;color:var(--cream);text-decoration:none;font-weight:600;letter-spacing:2px;font-size:1.05rem}
+.logo svg{width:30px;height:30px}
+.hero{max-width:1180px;margin:0 auto;padding:48px 20px 72px}
+h1{font-size:clamp(2.8rem,11vw,7.2rem);font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.035em}
+h1 .pill{display:inline-block;background:var(--lime);color:var(--ink);border-radius:999px;padding:.04em .34em .08em;margin-top:.14em}
+.lead{font-size:1.1rem;max-width:520px;margin:28px 0 36px;opacity:.9}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--lime);color:var(--ink);font-weight:700;font-size:1.05rem;padding:20px 32px;border-radius:999px;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(207,243,106,.55)}
+.btn svg{width:20px;height:20px}
+.feat{max-width:1180px;margin:0 auto;padding:0 20px 80px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.feat div{border-top:1px solid rgba(244,243,238,.22);padding-top:20px}
+.feat strong{display:block;font-size:clamp(1.5rem,4vw,2.4rem);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+.feat span{display:block;margin-top:10px;font-size:.92rem;opacity:.8}
+.steps{background:var(--cream);color:var(--ink);padding:80px 20px}
+.steps-in{max-width:1180px;margin:0 auto}
+.steps h2{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:1;margin-bottom:48px}
+.steps h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.step{border-top:2px solid var(--ink);padding:28px 0 52px}
+.ic{width:72px;height:72px;border-radius:50%;background:var(--ink);display:grid;place-items:center;margin-bottom:28px}
+.ic svg{width:28px;height:28px;stroke:var(--lime);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.step h3{font-size:1.2rem;font-weight:800;margin-bottom:6px}
+.step p{font-size:.98rem;color:var(--mut)}
+.close{text-align:center;padding:90px 20px}
+.close h2{font-size:clamp(2.2rem,7vw,4.6rem);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.95;margin-bottom:28px}
+.close p{opacity:.85;max-width:520px;margin:0 auto 36px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--cream);color:var(--ink);display:flex;align-items:center;gap:14px;padding:12px 16px;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+.thumb{position:relative;width:52px;height:52px;border-radius:12px;background:var(--dark2);color:var(--lime);display:grid;place-items:center;font-weight:900;flex:0 0 auto;overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.meta{flex:1;min-width:0}
+.nm{font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr{font-weight:900;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.pr s{font-size:.8rem;font-weight:600;color:var(--mut);margin-left:6px}
+.pr.tbd{font-size:.95rem;color:var(--mut)}
+.add{width:60px;height:60px;border-radius:50%;background:var(--ink);display:grid;place-items:center;text-decoration:none;flex:0 0 auto;transition:transform .2s ease}
+.add:hover{transform:scale(1.06)}
+.add svg{width:24px;height:24px;stroke:var(--lime);fill:none;stroke-width:2}
+footer{text-align:center;font-size:.78rem;opacity:.6;padding:0 20px 32px}
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+@media (max-width:640px){.grid4{grid-template-columns:1fr}.feat{padding-bottom:64px}.steps{padding:64px 20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="marq" aria-hidden="true"><div class="marq-track"><span>Light right where you read</span><span class="dot">●</span><span>Free delivery across Great Britain</span><span class="dot">●</span><span>Light right where you read</span><span class="dot">●</span><span>Free delivery across Great Britain</span><span class="dot">●</span><span>Light right where you read</span><span class="dot">●</span><span>Free delivery across Great Britain</span><span class="dot">●</span><span>Light right where you read</span><span class="dot">●</span><span>Free delivery across Great Britain</span><span class="dot">●</span><span>Light right where you read</span><span class="dot">●</span><span>Free delivery across Great Britain</span><span class="dot">●</span><span>Light right where you read</span><span class="dot">●</span><span>Free delivery across Great Britain</span><span class="dot">●</span><span>Light right where you read</span><span class="dot">●</span><span>Free delivery across Great Britain</span><span class="dot">●</span><span>Light right where you read</span><span class="dot">●</span><span>Free delivery across Great Britain</span><span class="dot">●</span><span>Light right where you read</span><span class="dot">●</span><span>Free delivery across Great Britain</span><span class="dot">●</span><span>Light right where you read</span><span class="dot">●</span><span>Free delivery across Great Britain</span><span class="dot">●</span><span>Light right where you read</span><span class="dot">●</span><span>Free delivery across Great Britain</span><span class="dot">●</span><span>Light right where you read</span><span class="dot">●</span><span>Free delivery across Great Britain</span><span class="dot">●</span></div></div>
+
+<header class="top">
+  <a class="logo" href="#" aria-label="ambimulty">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 4 17v19h32V17L20 4Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 30c-5-2-7-6-6-11 4 1 7 4 6 11Zm0 0c3-4 6-6 9-6-1 4-4 6-9 6Z" fill="#CFF36A"/></svg>
+    ambimulty
+  </a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 class="rv">One more chapter.<br>Nobody else wakes up.<br><span class="pill">Clip it. Light it.</span></h1>
+    <p class="lead rv" style="--d:120ms">PageGlow clips onto your book and throws a warm, focused light exactly where you read. Rechargeable, so there are no batteries to buy.</p>
+    <a class="btn rv" style="--d:200ms" href="#">Get PageGlow <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </section>
+
+  <section class="feat"><div><strong>Rechargeable</strong><span>No batteries to buy</span></div><div><strong>Clip-on</strong><span>Any book, any bed</span></div></section>
+
+  <section class="steps">
+    <div class="steps-in">
+      <h2 class="rv">Four steps. <em>Done.</em></h2>
+      <div class="grid4"><div class="step rv" style="--d:0ms"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><h3>Clip it on.</h3><p>Attach it to the top of the page.</p></div><div class="step rv" style="--d:90ms"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div><h3>Pick your angle.</h3><p>Point the light where you read.</p></div><div class="step rv" style="--d:180ms"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></svg></div><h3>Tap to switch on.</h3><p>Choose your brightness.</p></div><div class="step rv" style="--d:270ms"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Recharge.</h3><p>Charge it and read for longer.</p></div></div>
+    </div>
+  </section>
+
+  <section class="close rv">
+    <h2>Don't miss it.</h2>
+    <p>Free delivery across Great Britain. Tap the bag and get PageGlow today.</p>
+    <a class="btn" href="#">Get PageGlow <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </section>
+</main>
+
+<footer>© Ambimulty · Prices subject to change without notice.</footer>
+
+<div class="bar" role="region" aria-label="Buy PageGlow">
+  <div class="thumb">P<img src="img/pageglow.jpg" alt="" onerror="this.remove()"></div>
+  <div class="meta">
+    <div class="nm">PageGlow</div>
+    <div class="pr" id="barPrice">…</div>
+  </div>
+  <a class="add" href="#" aria-label="Add PageGlow to bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+</div>
+
+<script>window.PRODUCT = {"name":"PageGlow","price":null,"was":null};</script>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var CFG = { productsKey:'planilha-ambimulty-v4', rateKey:'amb-rate', defaultRate:0.74, defaultMarkup:3.0 };
+  var P = window.PRODUCT;
+  function read(k){ try{ return JSON.parse(localStorage.getItem(k)||'null') }catch(e){ return null } }
+  function fromPlanilha(name){
+    var d = read(CFG.productsKey); if(!d || !Array.isArray(d.products)) return null;
+    var rate = (read(CFG.rateKey)||{}).rate || CFG.defaultRate;
+    var markup = (d.config && d.config.markup) || CFG.defaultMarkup;
+    var key = name.trim().toLowerCase();
+    var p = d.products.find(function(x){ return x && typeof x.nome==='string' && x.nome.trim().toLowerCase()===key });
+    if(!p) return null;
+    var custom = p.custom && Number(p.pf)>0 ? Number(p.pf) : 0;
+    var sug = ((Number(p.ca)||0)+(Number(p.fa)||0))*rate*markup;
+    var v = custom || sug; return v>0 ? v : null;
+  }
+  var value = fromPlanilha(P.name);
+  var el = document.getElementById('barPrice');
+  if(value !== null){ el.textContent = '£' + value.toFixed(2); }
+  else if(P.price){ el.textContent = '£' + P.price.toFixed(2); }
+  else { el.textContent = 'Price TBC'; el.classList.add('tbd'); }
+  if(P.was && value === null){ var s = document.createElement('s'); s.textContent = '£' + P.was.toFixed(2); el.appendChild(s) }
+
+  var els = document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){ e.classList.add('in') }); return }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target) } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function(e){ io.observe(e) });
+})();
+</script>
+</body>
+</html>
