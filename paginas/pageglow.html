@@ -59,6 +59,20 @@ footer{text-align:center;font-size:.78rem;opacity:.6;padding:0 20px 32px}
 .js .rv.in{opacity:1;transform:none}
 @media (max-width:640px){.grid4{grid-template-columns:1fr}.feat{padding-bottom:64px}.steps{padding:64px 20px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+
+.psych{padding:80px 20px;border-top:1px solid rgba(244,243,238,.15)}
+.kicker{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:18px}
+.psych-in{max-width:1180px;margin:0 auto}
+.psych h2{font-size:clamp(2.2rem,7vw,4.4rem);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.95;margin-bottom:40px}
+.psych .row{display:grid;gap:10px;margin-bottom:28px}
+.psych .rl{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;opacity:.8}
+.psych .cells{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.psych .cell{position:relative;height:64px;border-radius:12px;background:var(--lime);transition:background .7s ease;transition-delay:calc(var(--i) * .16s)}
+.psych .cell b{position:absolute;left:8px;bottom:6px;font-size:.66rem;font-weight:800;color:var(--ink);opacity:.75}
+.psych.in .row.open .cell{background:var(--c)}
+.psych.in .row.open .cell b{color:var(--cream)}
+.psych .cap{margin-top:8px;font-size:1rem;opacity:.85;max-width:560px}
+@media (max-width:640px){.psych .cell{height:52px}.psych .cell b{font-size:.6rem}}
 </style>
 </head>
 <body>
@@ -80,6 +94,8 @@ footer{text-align:center;font-size:.78rem;opacity:.6;padding:0 20px 32px}
   </section>
 
   <section class="feat"><div><strong>Rechargeable</strong><span>No batteries to buy</span></div><div><strong>Clip-on</strong><span>Any book, any bed</span></div></section>
+
+  
 
   <section class="steps">
     <div class="steps-in">
