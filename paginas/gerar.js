@@ -53,14 +53,6 @@ const PRODUCTS = [
     headline: ['Stop fighting', 'the cap.'], pill: 'One shot. Done.',
     lead: 'Popshot launches the bottle cap in one squeeze. No bottle opener, no grip strength. Aim, pull and it is open.',
     feats: [['4–6 m', 'Launch range (per listing)'], ['1 hand', 'Opens with one hand']],
-    psych: {
-      title: ['Same bottle.', 'Only one way works.'],
-      caption: 'Same bottle, same party. One way means a drawer search and a struggle. The other takes one shot.',
-      rows: [
-        { label: 'Without Popshot', colors: ['#E4E07A', '#D9B65A', '#C48A4A', '#8C5A3C', '#5C3A2A', '#33241A', '#1C140E'] },
-        { label: 'With Popshot', colors: ['#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A'] }
-      ]
-    },
     steps: [ // rascunho baseado nos textos das fotos da loja: conferir
       ['Load the cap.', 'Place the cap in the barrel.'],
       ['Pull the slider.', 'Pull the stretch slider back.'],
@@ -75,14 +67,6 @@ const PRODUCTS = [
     headline: ['Your desk.', 'Your light.'], pill: 'Three brightness levels.',
     lead: 'LumiFold folds down to fit your bag, opens to light the whole desk and gives your phone a place to rest. One tap for the brightness you need.',
     feats: [['10 / 50 / 100%', 'Brightness levels'], ['Foldable', 'Fits in your bag']],
-    psych: {
-      title: ['Same desk.', 'Only one lights it.'],
-      caption: 'Same desk, same late night. Only one of these leaves you working in the dark.',
-      rows: [
-        { label: 'Overhead light only', colors: ['#E4E07A', '#D9B65A', '#C48A4A', '#8C5A3C', '#5C3A2A', '#33241A', '#1C140E'] },
-        { label: 'With LumiFold', colors: ['#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A'] }
-      ]
-    },
     steps: [ // rascunho: conferir o uso da base do celular
       ['Unfold the arm.', 'Open the lamp over your desk.'],
       ['Pick your brightness.', 'Choose 10%, 50% or 100%.'],
@@ -97,14 +81,6 @@ const PRODUCTS = [
     headline: ['Oil that goes on,', 'not all over.'], pill: 'Spray or pour.',
     lead: 'Mistwell is a 2-in-1 oil bottle: a fine mist for salads and pans, or a steady pour when you need it. Less waste, more control.',
     feats: [['2 in 1', 'Spray or pour'], ['2', 'Variants available']],
-    psych: {
-      title: ['Same meal.', 'Only one wastes the oil.'],
-      caption: 'Same pan, same dinner. Pouring blind wastes oil every time. Mistwell gives you control.',
-      rows: [
-        { label: 'Pouring blind', colors: ['#E4E07A', '#D9B65A', '#C48A4A', '#8C5A3C', '#5C3A2A', '#33241A', '#1C140E'] },
-        { label: 'With Mistwell', colors: ['#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A'] }
-      ]
-    },
     steps: [ // rascunho: conferir
       ['Fill it up.', 'Pour in your oil.'],
       ['Pick a mode.', 'Spray for a mist, pour for a stream.'],
@@ -119,14 +95,6 @@ const PRODUCTS = [
     headline: ['One more chapter.', 'Nobody else wakes up.'], pill: 'Clip it. Light it.',
     lead: 'PageGlow clips onto your book and throws a warm, focused light exactly where you read. Rechargeable, so there are no batteries to buy.',
     feats: [['Rechargeable', 'No batteries to buy'], ['Clip-on', 'Any book, any bed']],
-    psych: {
-      title: ['Same book.', 'Only one lets you read.'],
-      caption: 'Same book, same bed. One of these leaves you squinting in the dark.',
-      rows: [
-        { label: 'Reading in the dark', colors: ['#E4E07A', '#D9B65A', '#C48A4A', '#8C5A3C', '#5C3A2A', '#33241A', '#1C140E'] },
-        { label: 'With PageGlow', colors: ['#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A', '#CFF36A'] }
-      ]
-    },
     steps: [ // rascunho: conferir
       ['Clip it on.', 'Attach it to the top of the page.'],
       ['Pick your angle.', 'Point the light where you read.'],
