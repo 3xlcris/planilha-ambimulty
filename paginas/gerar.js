@@ -1,5 +1,5 @@
 // Gera uma página de produto por item, todas com a mesma estrutura.
-// Uso: node paginas/gerar.js   (gera os .html na mesma pasta)
+// Uso: node paginas/gerar.js [pasta_de_saida]   (padrão: mesma pasta do script)
 // Para adicionar um produto, copie um objeto de PRODUCTS e rode de novo.
 
 const fs = require('fs');
@@ -254,8 +254,11 @@ function page(p) {
 `;
 }
 
+const OUT_DIR = process.argv[2] ? path.resolve(process.argv[2]) : __dirname;
+fs.mkdirSync(OUT_DIR, { recursive: true });
+
 for (const p of PRODUCTS) {
-  const file = path.join(__dirname, `${p.slug}.html`);
+  const file = path.join(OUT_DIR, `${p.slug}.html`);
   fs.writeFileSync(file, page(p));
   console.log('gerado:', file);
 }
