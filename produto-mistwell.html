@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MISTWELL — Dispensador de Azeite 2 em 1 (470 ml) | Ambimulty</title>
+<meta name="description" content="Dispensador de azeite e óleo 2 em 1: modo pulverizador e modo despejo, vidro de 470 ml, bico antigotejamento. Entrega gratuita no Reino Unido.">
+<style>
+  :root {
+    --olive-900: #1d2418;
+    --olive-700: #3c4a2b;
+    --olive-500: #6b7a3f;
+    --olive-100: #e9ecdc;
+    --cream: #f7f4ec;
+    --ink: #1b1b18;
+    --muted: #6d6a60;
+    --line: #dcd7c8;
+    --white: #ffffff;
+    --accent: #c9a23a;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Neue", Arial, system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.55;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.15; margin: 0; font-weight: 600; }
+
+  /* Barra de anúncio e cabeçalho */
+  .announce {
+    background: var(--olive-900); color: #f3efe2; text-align: center;
+    font-size: 13px; padding: 9px 12px; letter-spacing: .02em;
+  }
+  header.top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px; background: var(--white); border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .brand { font-family: Georgia, serif; font-size: 22px; letter-spacing: .04em; color: var(--olive-900); font-weight: 700; }
+  .cart-count {
+    background: var(--olive-700); color: #fff; border-radius: 999px;
+    min-width: 22px; height: 22px; display: inline-grid; place-items: center; font-size: 12px; padding: 0 6px;
+  }
+
+  /* Breadcrumb */
+  .crumbs { max-width: 1160px; margin: 0 auto; padding: 16px 20px 0; font-size: 13px; color: var(--muted); }
+  .crumbs a { text-decoration: none; }
+
+  /* Layout principal */
+  .product {
+    max-width: 1160px; margin: 0 auto; padding: 20px;
+    display: grid; gap: 40px; grid-template-columns: 1fr;
+  }
+  @media (min-width: 900px) {
+    .product { grid-template-columns: 1.1fr 1fr; gap: 64px; padding: 36px 20px 60px; align-items: start; }
+    .info { position: sticky; top: 90px; }
+  }
+
+  /* Galeria */
+  .gallery { display: grid; gap: 12px; }
+  .main-shot {
+    aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden;
+    background: linear-gradient(160deg, #efeadb 0%, #e3dcc7 100%);
+    display: grid; place-items: center; position: relative;
+  }
+  .main-shot img { width: 100%; height: 100%; object-fit: cover; }
+  .main-shot .placeholder { color: var(--muted); font-size: 13px; text-align: center; padding: 20px; }
+  .badge {
+    position: absolute; top: 16px; left: 16px; background: var(--accent); color: var(--olive-900);
+    font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: 6px 10px; border-radius: 999px;
+  }
+  .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .thumbs div {
+    aspect-ratio: 1; border-radius: 10px; background: #ebe6d6; border: 2px solid transparent;
+    display: grid; place-items: center; font-size: 11px; color: var(--muted);
+  }
+  .thumbs div:first-child { border-color: var(--olive-700); }
+
+  /* Coluna de informação */
+  .eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--olive-500); font-weight: 700; }
+  .info h1 { font-size: clamp(30px, 4vw, 44px); margin: 8px 0 12px; color: var(--olive-900); }
+  .lede { font-size: 17px; color: #3e3c35; margin: 0 0 18px; }
+  .rating-line { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+
+  .price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  .price { font-size: 30px; font-weight: 700; color: var(--olive-900); }
+  .price-note { font-size: 13px; color: var(--muted); }
+  .ship-note {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 14px;
+    background: var(--olive-100); color: var(--olive-700); padding: 8px 12px; border-radius: 10px; margin: 10px 0 24px;
+  }
+
+  .label { font-size: 14px; font-weight: 700; margin: 0 0 10px; }
+  .label span { font-weight: 400; color: var(--muted); }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+  .options input { position: absolute; opacity: 0; pointer-events: none; }
+  .options label {
+    border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; cursor: pointer;
+    background: var(--white); font-size: 14px; display: flex; flex-direction: column; gap: 2px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .options label strong { font-size: 15px; }
+  .options label small { color: var(--muted); }
+  .options input:checked + label { border-color: var(--olive-700); box-shadow: 0 0 0 3px rgba(60,74,43,.15); }
+  .options input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .cta {
+    width: 100%; border: 0; border-radius: 12px; padding: 18px; font-size: 16px; font-weight: 700;
+    background: var(--olive-900); color: #fff; cursor: pointer; letter-spacing: .02em;
+  }
+  .cta:hover { background: var(--olive-700); }
+  .cta-sub { text-align: center; font-size: 12px; color: var(--muted); margin: 10px 0 24px; }
+
+  .reassure { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .reassure li { display: block; }
+  .reassure b { color: var(--olive-900); }
+
+  /* Seções */
+  section.block { max-width: 1160px; margin: 0 auto; padding: 56px 20px; border-top: 1px solid var(--line); }
+  section.block > h2 { font-size: clamp(24px, 3vw, 34px); color: var(--olive-900); margin-bottom: 8px; }
+  section.block > p.intro { color: var(--muted); margin: 0 0 32px; max-width: 640px; }
+
+  /* Benefícios */
+  .benefits { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .benefits { grid-template-columns: repeat(3, 1fr); } }
+  .benefit {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px;
+  }
+  .benefit .num {
+    width: 38px; height: 38px; border-radius: 50%; background: var(--olive-100); color: var(--olive-700);
+    display: grid; place-items: center; font-weight: 700; margin-bottom: 14px;
+  }
+  .benefit h3 { font-size: 19px; color: var(--olive-900); margin-bottom: 8px; }
+  .benefit p { margin: 0; color: #4a4841; font-size: 15px; }
+
+  /* Como usar */
+  .modes { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .modes { grid-template-columns: 1fr 1fr; } }
+  .mode {
+    background: var(--olive-900); color: #f3efe2; border-radius: var(--radius); padding: 30px;
+  }
+  .mode h3 { font-size: 24px; color: #fff; margin-bottom: 6px; }
+  .mode .tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  .mode ol { padding-left: 20px; margin: 14px 0 0; }
+  .mode li { margin-bottom: 8px; }
+
+  /* Especificações */
+  table.specs { width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+  table.specs th, table.specs td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: top; }
+  table.specs th { width: 38%; color: var(--olive-900); background: #faf8f2; font-weight: 600; }
+  table.specs tr:last-child th, table.specs tr:last-child td { border-bottom: 0; }
+
+  /* FAQ */
+  details.faq { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  details.faq:first-of-type { border-top: 1px solid var(--line); }
+  details.faq summary {
+    cursor: pointer; font-weight: 600; font-size: 17px; color: var(--olive-900); list-style: none;
+    display: flex; justify-content: space-between; gap: 16px; align-items: center;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after { content: "+"; font-size: 24px; color: var(--olive-500); line-height: 1; }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { margin: 12px 0 0; color: #4a4841; font-size: 15px; max-width: 720px; }
+
+  /* Rodapé */
+  footer { background: var(--olive-900); color: #cfd3bf; padding: 36px 20px; font-size: 14px; text-align: center; }
+  footer .brand { color: #fff; margin-bottom: 8px; display: inline-block; }
+  footer p { margin: 6px 0; }
+
+  /* Barra fixa no celular */
+  .mobile-bar { display: none; }
+  @media (max-width: 899px) {
+    .mobile-bar {
+      display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+      background: var(--white); border-top: 1px solid var(--line); padding: 12px 16px;
+      align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .mobile-bar .price { font-size: 20px; }
+    .mobile-bar .cta { width: auto; padding: 14px 22px; }
+    body { padding-bottom: 84px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">Entrega gratuita em toda a Grã-Bretanha</div>
+
+<header class="top">
+  <div class="brand">ambimulty</div>
+  <span class="cart-count" aria-label="1 item no carrinho">1</span>
+</header>
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="#">Início</a> &nbsp;/&nbsp; <a href="#">Cozinha</a> &nbsp;/&nbsp; MISTWELL Dispensador de Azeite
+</nav>
+
+<main class="product">
+
+  <!-- GALERIA -->
+  <div class="gallery">
+    <div class="main-shot">
+      <!-- Troque o placeholder por: <img src="img/mistwell-1.jpg" alt="Dispensador de azeite MISTWELL 470 ml em uso"> -->
+      <div class="placeholder">Foto principal do produto<br>(1:1,25 — fundo claro)</div>
+    </div>
+    <div class="thumbs" aria-label="Miniaturas">
+      <div>Uso: despejar</div>
+      <div>Uso: spray</div>
+      <div>Medidas</div>
+      <div>Cores</div>
+    </div>
+  </div>
+
+  <!-- INFORMAÇÕES -->
+  <div class="info">
+    <div class="eyebrow">Cozinha · Azeite e óleos</div>
+    <h1>MISTWELL Dispensador de Azeite 2 em 1</h1>
+    <p class="lede">Um frasco de vidro de 470 ml que despeja e pulveriza. Controle fino na salada, no grelhado e na airfryer, sem sujar a bancada.</p>
+
+    <div class="price-row">
+      <span class="price">£44,97</span>
+    </div>
+    <div class="ship-note">🚚 Entrega gratuita em toda a Grã-Bretanha</div>
+
+    <p class="label">Cor: <span id="color-name">Preto</span></p>
+    <div class="options" role="radiogroup" aria-label="Cor">
+      <input type="radio" name="cor" id="cor-preto" value="Preto" checked>
+      <label for="cor-preto"><strong>Preto</strong><small>Visual clássico, combina com inox</small></label>
+      <input type="radio" name="cor" id="cor-verde" value="Verde">
+      <label for="cor-verde"><strong>Verde</strong><small>Tom oliva, combina com cozinha de madeira</small></label>
+    </div>
+
+    <button class="cta" type="button">Adicionar ao carrinho</button>
+    <p class="cta-sub">Pagamento seguro no checkout</p>
+
+    <ul class="reassure">
+      <li><b>Frasco de vidro:</b> não retém cheiro nem sabor do que você armazena.</li>
+      <li><b>Controle de quantidade:</b> o gatilho dosa o fio ou o spray, sem precisar de pincel.</li>
+      <li><b>Dois modos:</b> despejar e pulverizar na mesma tampa.</li>
+    </ul>
+  </div>
+</main>
+
+<!-- BENEFÍCIOS -->
+<section class="block">
+  <h2>Por que usar</h2>
+  <p class="intro">Feito para quem cozinha com azeite com frequência e quer controle sobre a quantidade de óleo usada.</p>
+  <div class="benefits">
+    <article class="benefit">
+      <div class="num">1</div>
+      <h3>Dois modos em um frasco</h3>
+      <p>Despeje para molhos e saladas, ou pulverize para untar forminhas, legumes e carnes no grelhador sem excesso.</p>
+    </article>
+    <article class="benefit">
+      <div class="num">2</div>
+      <h3>Vidro de 470 ml</h3>
+      <p>Tamanho para uso semanal. O vidro não retém cheiro nem sabor e é fácil de enxaguar.</p>
+    </article>
+    <article class="benefit">
+      <div class="num">3</div>
+      <h3>Pronto para usar</h3>
+      <p>Sem montagem. Encha, feche a tampa e use. Para limpar, basta enxaguar o bico com água morna.</p>
+    </article>
+  </div>
+</section>
+
+<!-- COMO USAR -->
+<section class="block">
+  <h2>Como usar</h2>
+  <p class="intro">Dois modos, uma tampa. Gire para trocar entre despejar e pulverizar.</p>
+  <div class="modes">
+    <div class="mode">
+      <div class="tag">Modo 1</div>
+      <h3>Despejar</h3>
+      <p>Ideal para molhos, saladas e finalizar pratos.</p>
+      <ol>
+        <li>Mantenha o frasco na vertical e pressione o gatilho de despejo.</li>
+        <li>Incline devagar para dosar o fio.</li>
+        <li>Solte para parar: a válvula fecha sozinha.</li>
+      </ol>
+    </div>
+    <div class="mode">
+      <div class="tag">Modo 2</div>
+      <h3>Pulverizar</h3>
+      <p>Ideal para untar assadeiras, legumes e carnes.</p>
+      <ol>
+        <li>Gire a tampa para o modo spray.</li>
+        <li>Aperte o gatilho em jatos curtos a cerca de 15 cm da superfície.</li>
+        <li>Mantenha longe de chamas e de superfícies muito quentes.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIFICAÇÕES -->
+<section class="block">
+  <h2>Especificações</h2>
+  <p class="intro">Medidas e materiais. Confira antes de comprar se o frasco cabe no seu armário.</p>
+  <table class="specs">
+    <tr><th>Capacidade</th><td>470 ml (16 oz)</td></tr>
+    <tr><th>Material do frasco</th><td>Vidro</td></tr>
+    <tr><th>Tampa e bico</th><td>Plástico</td></tr>
+    <tr><th>Modos</th><td>Despejar e pulverizar</td></tr>
+    <tr><th>Cores</th><td>Preto ou Verde</td></tr>
+    <tr><th>Indicado para</th><td>Azeite de oliva e óleos vegetais comuns</td></tr>
+    <tr><th>Lavagem</th><td>Enxágue com água morna</td></tr>
+  </table>
+</section>
+
+<!-- FAQ -->
+<section class="block">
+  <h2>Perguntas frequentes</h2>
+  <p class="intro">Se a sua dúvida não estiver aqui, fale com a gente.</p>
+
+  <details class="faq">
+    <summary>Serve para óleo de cozinha comum também?</summary>
+    <p>Sim. Funciona com azeite e com óleos vegetais comuns. Evite óleos muito espessos, como o de coco em temperatura ambiente, porque podem entupir o bico.</p>
+  </details>
+  <details class="faq">
+    <summary>Pinga depois de usar?</summary>
+    <p>Se pingar, verifique se o bico está limpo e bem encaixado na tampa.</p>
+  </details>
+  <details class="faq">
+    <summary>O vidro quebra fácil?</summary>
+    <p>É vidro comum de cozinha, então trate como um copo: não bata nem deixe cair sobre piso duro. Não use no micro-ondas nem no forno.</p>
+  </details>
+  <details class="faq">
+    <summary>Posso colocar no lava-louças?</summary>
+    <p>Recomendamos lavar à mão com água morna para preservar as peças plásticas da tampa e do bico.</p>
+  </details>
+  <details class="faq">
+    <summary>Qual é o prazo de entrega?</summary>
+    <p>A entrega é gratuita em toda a Grã-Bretanha. O prazo exato aparece no checkout, com base no seu CEP.</p>
+  </details>
+  <details class="faq">
+    <summary>Posso devolver se não gostar?</summary>
+    <p>A política de devolução ainda precisa ser definida pela loja. Preencha aqui com os prazos reais antes de publicar.</p>
+  </details>
+</section>
+
+<footer>
+  <div class="brand">ambimulty</div>
+  <p>Pagamento seguro · Entrega gratuita no Reino Unido</p>
+  <p>© Ambimulty. Todos os direitos reservados.</p>
+</footer>
+
+<!-- Barra fixa de compra (celular) -->
+<div class="mobile-bar" aria-hidden="true">
+  <span class="price">£44,97</span>
+  <button class="cta" type="button" tabindex="-1">Adicionar ao carrinho</button>
+</div>
+
+<script>
+  // Atualiza o nome da cor selecionada
+  document.querySelectorAll('input[name="cor"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      document.getElementById('color-name').textContent = r.value;
+    });
+  });
+</script>
+</body>
+</html>
