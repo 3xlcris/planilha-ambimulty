@@ -1,0 +1,93 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Treinamento Ambimulty de IA — Claude + ChatGPT</title><link rel="stylesheet" href="base.css"></head><body>
+<section class="page">
+ <div class="top"><span><span class="dot"></span>Ambimulty</span><span>Módulo 1 · Claude + ChatGPT</span></div>
+ <h1>Treinamento Ambimulty <em>de IA</em></h1>
+ <p class="sub">Claude e ChatGPT para quem toca a loja. Dois sócios, o mesmo método: ninguém depende só de um.</p>
+
+ <div class="band"><h2>A regra de ouro</h2>
+ <p>IA não é gerador de texto, é <b>parceiro de raciocínio</b>. Você dá contexto, ela propõe, <b>você decide e confere</b>. Foi assim que as próprias empresas de IA aprenderam a usar a ferramenta.</p></div>
+
+ <div class="grid2 mb">
+  <div class="card"><span class="tag">Anthropic (Claude)</span>
+   <h3>Como eles usam Claude por dentro</h3>
+   <ul>
+    <li>Os times descrevem o Claude como <b>parceiro de raciocínio</b>, não como gerador de código.</li>
+    <li>Gente <b>não técnica</b> constrói protótipos: o time jurídico montou uma ferramenta interna; cientistas de dados criaram painéis sem dominar a linguagem.</li>
+    <li>Usam para <b>entender sistemas novos</b> (integração de quem chega) e para achar e corrigir erros.</li>
+   </ul></div>
+  <div class="card"><span class="tag">OpenAI (ChatGPT)</span>
+   <h3>Como eles usam ChatGPT por dentro</h3>
+   <ul>
+    <li>Agrupam tudo em <b>6 usos</b>: criar conteúdo, pesquisar, programar, analisar dados, pensar estratégia e automatizar tarefas.</li>
+    <li>Cada caso de uso tem um <b>dono</b> e um <b>impacto medido</b>.</li>
+    <li>Divulgam vitórias (newsletter quinzenal “ChatGPT Wins”) e usam assistentes próprios: vendas, análise de feedback de clientes e suporte.</li>
+   </ul></div>
+ </div>
+
+ <h2>Os 6 usos, traduzidos para a Ambimulty</h2>
+ <div class="grid2 mb">
+  <div class="card"><h3>1 · Criar conteúdo</h3><p>Copy de produto, e-mails, legendas, roteiros de anúncio. Sempre no tom da marca.</p></div>
+  <div class="card"><h3>2 · Pesquisar</h3><p>Concorrentes, fornecedores, dúvidas de clientes, regras do Reino Unido (envio, devolução, anúncios).</p></div>
+  <div class="card"><h3>3 · Código</h3><p>Ajustes no tema Shopify, páginas e seções.</p></div>
+  <div class="card"><h3>4 · Analisar dados</h3><p>Planilha de pedidos, margem, ROAS, produtos que vendem e que encalham.</p></div>
+  <div class="card"><h3>5 · Estratégia</h3><p>Escolha de produto, oferta, preço, ordem de prioridades da semana.</p></div>
+  <div class="card"><h3>6 · Automatizar</h3><p>Tarefas repetidas viram <b>habilidade</b> (próxima página) ou rotina fixa.</p></div>
+ </div>
+ <div class="warn"><b>Dono de cada uso.</b> Sugestão: um sócio é dono de conteúdo e tema da loja; o outro, de pesquisa, dados e anúncios. Cada um registra por semana <b>uma vitória</b> (o que a IA fez e quanto tempo ou dinheiro poupou).</div>
+ <div class="foot">Fontes: <a href="https://claude.com/blog/how-anthropic-teams-use-claude-code">claude.com — How Anthropic teams use Claude Code</a> (2025) · <a href="https://openai.com/index/building-openai-with-openai/">openai.com — Building OpenAI with OpenAI</a> · <a href="https://academy.openai.com/public/resources/empowering-and-supporting-your-team">OpenAI Academy — Empowering and supporting your team</a></div>
+</section>
+
+<section class="page tight">
+ <div class="top"><span><span class="dot"></span>Ambimulty</span><span>Módulo 1 · Claude + ChatGPT</span></div>
+ <h2>1. A fórmula de pedido (use sempre)</h2>
+ <pre>CONTEXTO: loja de utilidades para casa no Reino Unido (Ambimulty),
+          tom simples, direto, sem exagero, preço em libras.
+TAREFA:   reescreva a descrição do produto X para a página.
+REGRAS:   sem promessas que eu não possa provar; sem imagens;
+          benefício antes de característica.
+FORMATO:  título, 3 benefícios, 4 passos de uso, perguntas e respostas.
+CRITÉRIO: se faltar informação do produto, PERGUNTE antes de escrever.</pre>
+ <p class="mb" style="margin-top:2mm">A última linha é a mais valiosa: ela obriga a IA a perguntar em vez de inventar.</p>
+
+ <h2>2. Habilidade (Skill) no Claude: o que é e como criar</h2>
+ <div class="grid2 mb">
+  <div class="card"><h3>O que é</h3><p>Uma <b>pasta</b> com um arquivo <b>SKILL.md</b> que ensina o Claude a fazer uma tarefa do seu jeito. Ele só a carrega quando o pedido combina com a descrição.</p>
+   <p><b>Crie uma</b> quando você se pegar colando as mesmas instruções pela terceira vez.</p></div>
+  <div class="card"><h3>Estrutura mínima</h3>
+   <pre>copy-produto/
+  SKILL.md
+
+---
+name: copy-produto
+description: Escreve copy de produto
+  da Ambimulty. Use quando pedirem
+  descrição, página ou título.
+---
+(suas regras de tom, formato e
+ o que nunca prometer)</pre></div>
+ </div>
+ <ul class="mb">
+  <li><b>name:</b> só minúsculas, números e hífen (máximo 64 caracteres), igual ao nome da pasta.</li>
+  <li><b>description:</b> diga <b>o que faz</b> e <b>quando usar</b>; é por ela que o Claude decide se a habilidade entra.</li>
+  <li>Comece com <b>2 ou 3 casos reais</b>, teste, ajuste. Uma habilidade pequena e focada vale mais que uma enorme.</li>
+  <li>Dica: peça ao próprio Claude para criar com a habilidade “skill-creator”. Você descreve, ele monta.</li>
+ </ul>
+
+ <h2>3. Claude e ChatGPT juntos</h2>
+ <div class="grid2 mb">
+  <div class="card"><h3>Dupla de revisão</h3><p>Escreva com um, <b>cole o resultado no outro</b> e peça: “ache erros, exageros e promessas sem prova”. Isso pega falha que um sozinho deixa passar.</p></div>
+  <div class="card"><h3>Divisão sugerida (teste e ajuste)</h3><p><b>Claude:</b> tema e código da loja, textos longos.<br><b>ChatGPT:</b> pesquisa rápida, planilhas, ideias.<br>Não é regra oficial. Meça no seu dia a dia qual rende mais em cada tarefa.</p></div>
+ </div>
+
+ <h2>4. Regras que protegem a loja</h2>
+ <ul class="mb">
+  <li><b>Nada vai ao ar sem revisão humana.</b> Número, prazo, garantia e “resultado” a gente confere.</li>
+  <li>Reino Unido: não inventar desconto “de/por”, escassez falsa ou benefício não comprovado.</li>
+  <li>Não cole dados de clientes (nome, endereço, e-mail) em nenhuma IA.</li>
+  <li>Teste e publique em <b>tema rascunho</b> antes de mexer no que está no ar.</li>
+ </ul>
+
+ <div class="band"><h2>Plano de 30 dias</h2>
+ <p><b>Semana 1:</b> cada sócio usa a fórmula em 1 tarefa real por dia. <b>Semana 2:</b> criar a 1ª habilidade (copy de produto). <b>Semana 3:</b> dupla de revisão em tudo que vai ao ar. <b>Semana 4:</b> reunião de 30 min: o que poupou tempo, o que deu errado, próxima habilidade.</p></div>
+ <div class="foot">Fontes: <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Claude Docs — Skill authoring best practices</a> · <a href="https://claude.com/resources/articles/how-to-create-skills-key-steps-limitations-and-examples">claude.com — How to create Skills</a> · Resumo Ambimulty, dezembro de 2026.</div>
+</section></body></html>
