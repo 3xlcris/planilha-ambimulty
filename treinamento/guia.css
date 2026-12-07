@@ -1,10 +1,11 @@
-@page { size: A4; margin: 14mm 15mm 16mm; }
+@page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
 :root { --ink:#111311; --paper:#F6F4EF; --green:#004526; --volt:#CFF26A; --mut:#5b5f5b; }
 html { background:var(--paper); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 body { margin:0; font-family:"Inter",Arial,sans-serif; color:var(--ink); font-size:10pt; line-height:1.5; }
-.ch { break-before:page; }
-.ch:first-child { break-before:auto; }
+.pg { position:relative; width:210mm; height:297mm; padding:18mm 18mm 24mm; background:var(--paper); overflow:hidden; break-after:page; page-break-after:always; }
+.pg:last-of-type { break-after:auto; page-break-after:auto; }
+.foot { position:absolute; left:18mm; right:18mm; bottom:10mm; display:flex; justify-content:space-between; font-size:7.4pt; color:var(--mut); border-top:1px solid rgba(17,19,17,.16); padding-top:2mm; }
 .kick { display:inline-block; font-size:8pt; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--green); margin-bottom:2mm; }
 .kick .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--volt); border:1.5px solid var(--green); margin-right:6px; vertical-align:-1px; }
 h1 { font-size:34pt; line-height:.95; letter-spacing:-.035em; font-weight:800; margin:0 0 4mm; text-transform:uppercase; color:var(--green); }
@@ -28,7 +29,7 @@ pre { margin:0 0 4mm; background:var(--ink); color:#e8f5c0; border-radius:12px; 
 table { width:100%; border-collapse:collapse; margin-bottom:4.5mm; font-size:9.2pt; break-inside:avoid; }
 th { text-align:left; background:var(--green); color:var(--volt); padding:2mm 3mm; font-size:8.4pt; letter-spacing:.05em; text-transform:uppercase; }
 td { padding:2mm 3mm; border-bottom:1px solid rgba(17,19,17,.12); vertical-align:top; background:#fff; }
-.cover { min-height:255mm; display:flex; flex-direction:column; justify-content:center; }
+.cover { height:297mm; display:flex; flex-direction:column; justify-content:center; }
 .toc { margin:6mm 0 0; padding:0; list-style:none; }
 .toc li { display:flex; gap:4mm; padding:2.2mm 0; border-bottom:1px solid rgba(17,19,17,.14); font-size:11pt; }
 .toc b { width:9mm; color:var(--green); }
@@ -36,3 +37,5 @@ td { padding:2mm 3mm; border-bottom:1px solid rgba(17,19,17,.12); vertical-align
 a { color:var(--green); }
 .vid { display:flex; gap:4mm; align-items:flex-start; }
 .vid .n { flex:none; font-size:22pt; font-weight:800; color:var(--green); line-height:1; width:9mm; }
+table.compact td { padding:1.4mm 3mm; }
+table.compact { margin-bottom:3mm; }
